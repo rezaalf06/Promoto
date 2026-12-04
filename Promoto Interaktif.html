@@ -1,0 +1,379 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Promoto Interaktif</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: sidebar + content shell, as in the Promoto mockup. Single committed light look (violet brand). */
+:root{
+  --bg:#F3F2FF; --surface:#FFFFFF; --soft:#EEEBFF; --line:#E4E2F5; --line-strong:#C9C2F3;
+  --ink:#1E1B3A; --muted:#4A4770; --brand:#5842C9; --brand-ink:#3B2A9E; --wa:#075E54; --wa-bg:#ECE5DD;
+  --ok-bg:#DFF5EA; --ok-fg:#0B5A3A; --bad-bg:#FDE8EC; --bad-fg:#8E1A2D; --warn-bg:#FFF0D6; --warn-fg:#7A4200; --done-bg:#E4E0FA;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif}
+button{font-family:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9B8CF0;outline-offset:2px}
+.shell{min-height:100vh;display:flex;flex-wrap:wrap}
+.side{flex:1 0 232px;max-width:100%;background:var(--surface);border-right:1px solid var(--line);padding:22px 14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:6px}
+.logo{display:flex;align-items:center;gap:10px;padding:0 8px 18px}
+.logo i{width:36px;height:36px;border-radius:10px;background:var(--brand);display:flex;align-items:center;justify-content:center}
+.logo b{font-size:22px;color:var(--brand-ink)}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav button{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border:0;border-radius:12px;cursor:pointer;font-size:14px;font-weight:600;text-align:left;background:transparent;color:#3A3760}
+.nav button[aria-current="page"]{background:var(--soft);color:var(--brand-ink)}
+.nav button:hover{background:var(--soft)}
+.side .note{margin-top:auto;background:var(--soft);border-radius:14px;padding:14px;color:var(--muted);font-size:13px}
+.side .note b{display:block;color:var(--brand-ink);font-size:14px;margin-bottom:4px}
+.main{flex:999 1 560px;min-width:0;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+@media(min-width:900px){.main{padding-left:32px;padding-right:32px}}
+h1{margin:0;font-size:28px;line-height:1.15;font-weight:700;text-wrap:balance}
+h2{margin:0;font-size:18px}
+.sub{margin:4px 0 0;color:var(--muted)}
+.head{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+.btn{min-height:44px;padding:0 22px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--brand-ink)}
+.btn.ghost{background:var(--surface);color:var(--brand-ink);border:1px solid var(--line-strong)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.small{padding:0 16px;border:1px solid var(--brand);background:var(--surface);color:var(--brand-ink)}
+.linkbtn{min-height:44px;padding:0 8px;border:0;background:transparent;color:var(--brand-ink);font-weight:600;cursor:pointer}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.stat .l{color:var(--muted);font-size:13px}
+.stat .v{font-size:32px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.stat.hi{background:var(--soft);border-color:#D6D0FA}
+.stat.hi .l,.stat.hi .v{color:var(--brand-ink)}
+.row2{display:flex;flex-wrap:wrap;gap:14px}
+.row2>section{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.bar{height:10px;border-radius:6px;background:var(--soft);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand)}
+.bar.alt i{background:#8A78E8}
+.between{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.act{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--soft)}
+.act:first-of-type{border-top:0}
+.act i{margin-top:6px;width:8px;height:8px;border-radius:4px;background:var(--brand);flex:0 0 8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tile{text-align:left;border:0;border-radius:16px;padding:18px;cursor:pointer;min-height:88px;color:#fff}
+.tile b{display:block;font-size:16px}.tile span{display:block;margin-top:4px;opacity:.92}
+.tile.brand{background:var(--brand)}.tile.wa{background:var(--wa)}
+.tile.plain{background:var(--surface);color:var(--ink);border:1px solid var(--line)}.tile.plain span{color:var(--muted);opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:44px;min-width:52px;padding:0 16px;border-radius:22px;cursor:pointer;font-weight:600;font-size:14px;border:1px solid var(--line-strong);background:var(--surface);color:var(--brand-ink)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff}
+.callout{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:14px;padding:14px 18px}
+.tablewrap{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow-x:auto}
+.table{min-width:700px}
+.tr{display:grid;gap:12px;padding:12px 18px;border-top:1px solid var(--soft);align-items:center}
+.tr.th{border-top:0;padding:14px 18px;font-size:13px;font-weight:700;color:var(--muted);background:#FAF9FF;border-radius:16px 16px 0 0}
+.c-cust{grid-template-columns:1.5fr 1.3fr .6fr 1fr 1.1fr 1.2fr}
+.c-promo{grid-template-columns:2fr 1.2fr .8fr 1.4fr .9fr .9fr}
+.c-vou{grid-template-columns:1.1fr 1.4fr 2fr 1fr .9fr}
+.pill{justify-self:start;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:700}
+.pill.ok{background:var(--ok-bg);color:var(--ok-fg)}.pill.bad{background:var(--bad-bg);color:var(--bad-fg)}.pill.warn{background:var(--warn-bg);color:var(--warn-fg)}.pill.done{background:var(--done-bg);color:var(--brand-ink)}
+.mono{font-weight:700;font-family:ui-monospace,Menlo,monospace}
+.back{width:44px;height:44px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.split{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.split>form.card{flex:1 1 380px;min-width:0;padding:22px;display:flex;flex-direction:column;gap:16px}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.f input,.f select,.f textarea{border:1px solid var(--line-strong);border-radius:10px;font:400 14px Inter,system-ui,sans-serif;color:var(--ink);background:var(--surface)}
+.f input,.f select{min-height:44px;padding:0 12px}
+.f textarea{padding:10px 12px;resize:vertical}
+.pair{display:flex;flex-wrap:wrap;gap:14px}.pair>label{flex:1 1 170px}
+.guard{background:var(--soft);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.guard .t{font-weight:700;color:var(--brand-ink)}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:44px;height:44px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);font-size:20px;cursor:pointer;color:var(--ink)}
+.stepper b{min-width:24px;text-align:center;font-size:16px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.wa-prev{flex:1 1 320px;min-width:0;max-width:460px;background:var(--wa-bg);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.bubble{background:#fff;border-radius:4px 14px 14px 14px;padding:12px 14px;box-shadow:0 1px 1px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:8px}
+.bubble .time{align-self:flex-end;color:#5B5878;font-size:12px}
+.card.kasir{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.kasir .f{flex:1 1 260px}
+.kasir input{font-size:16px;text-transform:uppercase}
+.msg{border-radius:14px;padding:14px 18px;font-weight:600}.msg.ok{background:var(--ok-bg);color:var(--ok-fg)}.msg.bad{background:var(--bad-bg);color:var(--bad-fg)}
+.donutbox{position:relative;width:160px;height:160px}
+.donutbox div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.srow{display:flex;align-items:center;gap:12px}.srow>b{width:36px}.srow .bar{flex:1;margin:0;height:12px}.srow span{width:96px;text-align:right}
+.phone{flex:0 0 360px;max-width:100%;border:10px solid var(--ink);border-radius:38px;background:var(--wa-bg);overflow:hidden;display:flex;flex-direction:column;height:640px}
+.phone .top{background:var(--wa);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.phone .top .av{width:36px;height:36px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center}
+.msgs{flex:1 1 0;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column-reverse;gap:8px}
+.m{display:flex}.m.me{justify-content:flex-end}
+.m div{max-width:82%;padding:9px 12px;border-radius:12px;box-shadow:0 1px 1px rgba(0,0,0,.12);white-space:pre-line;background:#fff}
+.m.me div{background:#DCF8C6}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 0}
+.quick button{min-height:44px;padding:6px 14px;border:1px solid var(--wa);border-radius:22px;background:#fff;color:var(--wa);font-size:13px;font-weight:600;cursor:pointer;text-align:left}
+.send{display:flex;gap:8px;padding:10px}
+.send input{flex:1 1 0;min-width:0;min-height:44px;padding:0 14px;border:0;border-radius:22px;font:14px Inter,system-ui,sans-serif}
+.send button{width:44px;height:44px;border:0;border-radius:22px;background:var(--wa);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.howto{flex:1 1 280px;min-width:0;max-width:420px;display:flex;flex-direction:column;gap:12px}
+.howto .tip{background:var(--soft);border-radius:12px;padding:12px 14px;color:var(--brand-ink)}
+#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:14px 22px;border-radius:14px;font-weight:600;box-shadow:0 8px 24px rgba(30,27,58,.3);z-index:20;max-width:90vw}
+@media(prefers-reduced-motion:no-preference){.nav button,.btn,.chip{transition:background .15s}}
+</style>
+
+<div id="app"></div>
+<div id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var ico = function (d, size, stroke) { return '<svg width="' + (size || 20) + '" height="' + (size || 20) + '" viewBox="0 0 24 24" fill="none" stroke="' + (stroke || 'currentColor') + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+  var BAG = 'M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z M3 6h18 M16 10a4 4 0 0 1-8 0';
+
+  var CUSTOMERS = [
+    { id: 1, name: 'Aulia Rahma', phone: '08xx-xxxx-0101', size: 'M', style: 'Kasual', budget: '< Rp150rb', optin: true, recent: 2 },
+    { id: 2, name: 'Bima Pratama', phone: '08xx-xxxx-0102', size: 'L', style: 'Streetwear', budget: 'Rp150-300rb', optin: true, recent: 0 },
+    { id: 3, name: 'Citra Lestari', phone: '08xx-xxxx-0103', size: 'S', style: 'Minimalis', budget: '< Rp150rb', optin: true, recent: 1 },
+    { id: 4, name: 'Dimas Aditya', phone: '08xx-xxxx-0104', size: 'M', style: 'Kasual', budget: 'Rp150-300rb', optin: true, recent: 0 },
+    { id: 5, name: 'Eka Putri', phone: '08xx-xxxx-0105', size: 'M', style: 'Vintage', budget: '< Rp150rb', optin: false, recent: 0 },
+    { id: 6, name: 'Farhan Maulana', phone: '08xx-xxxx-0106', size: 'XL', style: 'Streetwear', budget: '> Rp300rb', optin: true, recent: 0 },
+    { id: 7, name: 'Gita Anjani', phone: '08xx-xxxx-0107', size: 'S', style: 'Minimalis', budget: 'Rp150-300rb', optin: true, recent: 3 },
+    { id: 8, name: 'Hana Salsabila', phone: '08xx-xxxx-0108', size: 'L', style: 'Kasual', budget: '< Rp150rb', optin: true, recent: 0 },
+    { id: 9, name: 'Ilham Ramadhan', phone: '08xx-xxxx-0109', size: 'M', style: 'Streetwear', budget: 'Rp150-300rb', optin: true, recent: 1 },
+    { id: 10, name: 'Jihan Safitri', phone: '08xx-xxxx-0110', size: 'XL', style: 'Vintage', budget: 'Rp150-300rb', optin: true, recent: 0 }
+  ];
+  var code = function (pid, c) { return 'PR' + pid + '-' + c.name.split(' ').map(function (w) { return w[0]; }).join('').toUpperCase() + c.id; };
+  var cust = function (id) { return CUSTOMERS.filter(function (c) { return c.id === id; })[0]; };
+
+  var seedPromo = { id: 1, title: 'Diskon 20% Koleksi Terbaru', kind: 'pct', value: '20', segment: 'Semua', schedule: 'Terkirim' };
+  var seedV = [[1, 'ditebus'], [2, 'aktif'], [3, 'aktif'], [4, 'ditebus'], [6, 'aktif']].map(function (x) {
+    var c = cust(x[0]);
+    return { code: code(1, c), customer: c.name, promoId: 1, promo: seedPromo.title, status: x[1] };
+  });
+
+  var S = {
+    screen: 'dash', filter: 'Semua', freqCap: 3,
+    promos: [seedPromo], vouchers: seedV,
+    activity: ['Voucher ' + seedV[3].code + ' ditebus di kasir (Dimas Aditya)', 'Voucher ' + seedV[0].code + ' ditebus di kasir (Aulia Rahma)', 'Promo "Diskon 20% Koleksi Terbaru" dikirim ke 5 pelanggan'],
+    form: { title: 'Diskon 20% untuk Koleksi Terbaru', desc: 'Dapatkan diskon 20% untuk semua koleksi pakaian terbaru di Toko Maju Jaya.', kind: 'pct', value: '20', segment: 'Semua', schedule: 'Jumat 19.00' },
+    kasirCode: '', kasirMsg: null,
+    chat: [{ bot: true, text: 'Halo, Pemilik Toko Maju Jaya! Ketik perintah promo, atau pilih contoh di bawah.' }],
+    draft: null, chatInput: ''
+  };
+
+  function recipients(seg, cap) {
+    var m = CUSTOMERS.filter(function (c) { return seg === 'Semua' || c.size === seg; });
+    var ok = m.filter(function (c) { return c.optin && c.recent < cap; });
+    return { matched: m, ok: ok, skipped: m.length - ok.length };
+  }
+  function valueText(kind, v) { return kind === 'pct' ? 'Diskon ' + (v || 0) + '%' : 'Potongan Rp' + (v || 0) + 'rb'; }
+  function stats() {
+    var sent = S.vouchers.length, red = S.vouchers.filter(function (v) { return v.status === 'ditebus'; }).length;
+    return { sent: sent, red: red, rate: sent ? Math.round(100 * red / sent) : 0 };
+  }
+  function promoStats() {
+    return S.promos.map(function (p) {
+      var vs = S.vouchers.filter(function (v) { return v.promoId === p.id; });
+      var d = vs.filter(function (v) { return v.status === 'ditebus'; }).length;
+      var pct = vs.length ? Math.round(100 * d / vs.length) : 0;
+      return { p: p, sent: vs.length, red: d, pct: pct };
+    });
+  }
+  function addPromo(spec) {
+    var id = S.promos.length + 1, rec = recipients(spec.segment, S.freqCap).ok;
+    S.promos = S.promos.concat([{ id: id, title: spec.title, kind: spec.kind, value: spec.value, segment: spec.segment, schedule: spec.schedule }]);
+    S.vouchers = S.vouchers.concat(rec.map(function (c) { return { code: code(id, c), customer: c.name, promoId: id, promo: spec.title, status: 'aktif' }; }));
+    S.activity = ['Promo "' + spec.title + '" dijadwalkan (' + spec.schedule + ') ke ' + rec.length + ' pelanggan'].concat(S.activity).slice(0, 8);
+    return rec.length;
+  }
+  var toastTimer;
+  function toast(t) { var el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.hidden = true; }, 2800); }
+
+  function redeem(raw) {
+    var c = String(raw || '').trim().toUpperCase();
+    if (!c) { S.kasirMsg = { ok: false, text: 'Masukkan kode voucher terlebih dahulu.' }; return; }
+    var v = S.vouchers.filter(function (x) { return x.code === c; })[0];
+    if (!v) { S.kasirMsg = { ok: false, text: 'Kode ' + c + ' tidak ditemukan.' }; return; }
+    if (v.status === 'ditebus') { S.kasirMsg = { ok: false, text: 'Voucher ' + c + ' sudah ditebus sebelumnya.' }; return; }
+    v.status = 'ditebus';
+    S.activity = ['Voucher ' + c + ' ditebus di kasir (' + v.customer + ')'].concat(S.activity).slice(0, 8);
+    S.kasirMsg = { ok: true, text: 'Voucher ' + c + ' milik ' + v.customer + ' berhasil ditebus. Promo: ' + v.promo + '.' };
+    S.kasirCode = '';
+  }
+
+  function chatReply(text) {
+    var low = text.toLowerCase(), reply;
+    S.chat.push({ me: true, text: text });
+    if (S.draft && /^(ya|oke|ok|setuju|jadwalkan)\b/.test(low)) {
+      var n = addPromo(S.draft);
+      reply = 'Siap! Promo "' + S.draft.title + '" dijadwalkan (' + S.draft.schedule + ') ke ' + n + ' pelanggan. Setiap penerima mendapat kode voucher unik.';
+      S.draft = null;
+    } else if (low.indexOf('promo') >= 0) {
+      var pm = low.match(/(\d+)\s*%/), sm = low.match(/ukuran\s*(xs|s|m|l|xl)\b/), pr = low.match(/(kaos|kemeja|hoodie|celana|jaket|dress|rok)/);
+      var dm = low.match(/(senin|selasa|rabu|kamis|jumat|sabtu|minggu)\D*(\d{1,2})[.:](\d{2})/);
+      var pct = pm ? pm[1] : '20', seg = sm ? sm[1].toUpperCase() : 'Semua', prod = pr ? pr[1] : 'koleksi terbaru';
+      var when = dm ? dm[1].charAt(0).toUpperCase() + dm[1].slice(1) + ' ' + dm[2] + '.' + dm[3] : 'Sekarang';
+      var title = 'Diskon ' + pct + '% ' + prod, rec = recipients(seg, S.freqCap);
+      S.draft = { title: title, kind: 'pct', value: pct, segment: seg, schedule: when };
+      reply = 'Draf siap:\n' + title + '\nSasaran: ' + (seg === 'Semua' ? 'semua ukuran' : 'ukuran ' + seg) + '\nJadwal: ' + when + '\nPenerima: ' + rec.ok.length + ' pelanggan (' + rec.skipped + ' dilewati: opt-out atau batas frekuensi)\n\nBalas YA untuk menjadwalkan.';
+    } else if (low.indexOf('laporan') >= 0) {
+      var st = stats();
+      reply = 'Ringkasan: ' + st.sent + ' voucher terkirim, ' + st.red + ' sudah ditebus (' + st.rate + '%).';
+    } else {
+      reply = 'Perintah belum dikenali. Coba: "promo diskon 20% kaos, kirim ke ukuran M, Jumat 19.00" atau "laporan".';
+    }
+    S.chat.push({ bot: true, text: reply });
+    S.chatInput = '';
+  }
+
+  /* ---------- views ---------- */
+  var NAV = [
+    ['dash', 'Dashboard', 'M3 3h7v9H3z M14 3h7v5h-7z M14 12h7v9h-7z M3 16h7v5H3z'],
+    ['cust', 'Pelanggan', 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M23 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75'],
+    ['promo', 'Promo & Voucher', 'M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z M7 7h.01'],
+    ['kasir', 'Kasir', BAG],
+    ['report', 'Laporan', 'M18 20V10 M12 20V4 M6 20v-6'],
+    ['chat', 'Chat Owner', 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z']
+  ];
+  function sidebar() {
+    return '<aside class="side"><div class="logo"><i>' + ico(BAG, 20, '#fff') + '</i><b>Promoto</b></div><nav class="nav" aria-label="Menu utama">' +
+      NAV.map(function (n) {
+        var on = S.screen === n[0] || (n[0] === 'promo' && S.screen === 'new');
+        return '<button type="button" data-act="nav" data-v="' + n[0] + '"' + (on ? ' aria-current="page"' : '') + '>' + ico(n[2]) + '<span>' + esc(n[1]) + '</span></button>';
+      }).join('') + '</nav><div class="note"><b>Toko Maju Jaya</b>Prototipe interaktif. Semua data pelanggan adalah contoh.</div></aside>';
+  }
+  function barRow(label, right, pct, alt) {
+    return '<div><div class="between"><span>' + esc(label) + '</span><span>' + esc(right) + '</span></div><div class="bar' + (alt ? ' alt' : '') + '"><i style="width:' + pct + '%"></i></div></div>';
+  }
+  function dash() {
+    var st = stats(), ps = promoStats();
+    return '<div class="head"><div><h1>Dashboard</h1><p class="sub">Ringkasan aktivitas Toko Maju Jaya hari ini</p></div><button class="btn" type="button" data-act="nav" data-v="new">Buat promo baru</button></div>' +
+      '<div class="stats">' +
+      '<div class="card stat"><div class="l">Total pelanggan</div><div class="v">' + CUSTOMERS.length + '</div><div class="l">' + CUSTOMERS.filter(function (c) { return c.optin; }).length + ' sudah opt-in</div></div>' +
+      '<div class="card stat"><div class="l">Voucher terkirim</div><div class="v">' + st.sent + '</div><div class="l">dari ' + S.promos.length + ' promo</div></div>' +
+      '<div class="card stat"><div class="l">Voucher ditebus</div><div class="v">' + st.red + '</div><div class="l">terlacak di kasir</div></div>' +
+      '<div class="card stat hi"><div class="l">Tingkat penebusan</div><div class="v">' + st.rate + '%</div><div class="l">ditebus / terkirim</div></div></div>' +
+      '<div class="row2"><section class="card"><div class="between"><h2>Penebusan per promo</h2><button class="linkbtn" type="button" data-act="nav" data-v="report">Lihat laporan</button></div>' +
+      ps.map(function (x) { return barRow(x.p.title, x.red + '/' + x.sent, x.pct); }).join('') + '</section>' +
+      '<section class="card"><h2>Aktivitas terbaru</h2>' + S.activity.map(function (a) { return '<div class="act"><i></i><span>' + esc(a) + '</span></div>'; }).join('') + '</section></div>' +
+      '<div class="tiles"><button class="tile brand" type="button" data-act="nav" data-v="kasir"><b>Kasir: tebus voucher</b><span>Masukkan kode unik pelanggan</span></button>' +
+      '<button class="tile wa" type="button" data-act="nav" data-v="chat"><b>Kendalikan lewat chat</b><span>Buat promo cukup dengan mengetik</span></button>' +
+      '<button class="tile plain" type="button" data-act="nav" data-v="cust"><b>Segmen pelanggan</b><span>Filter ukuran, gaya, budget</span></button></div>';
+  }
+  function custView() {
+    var r = recipients(S.filter, S.freqCap);
+    var chips = ['Semua', 'S', 'M', 'L', 'XL'].map(function (s) { return '<button class="chip" type="button" data-act="filter" data-v="' + s + '" aria-pressed="' + (S.filter === s) + '">' + s + '</button>'; }).join('');
+    var rows = r.matched.map(function (c) {
+      var st = 'Siap dikirim', cl = 'ok';
+      if (!c.optin) { st = 'Opt-out'; cl = 'bad'; } else if (c.recent >= S.freqCap) { st = 'Batas frekuensi'; cl = 'warn'; }
+      return '<div class="tr c-cust"><b>' + esc(c.name) + '</b><span>' + c.phone + '</span><span>' + c.size + '</span><span>' + c.style + '</span><span>' + esc(c.budget) + '</span><span class="pill ' + cl + '">' + st + '</span></div>';
+    }).join('');
+    return '<div><h1>Pelanggan</h1><p class="sub">Profil fashion tersimpan untuk setiap nomor WhatsApp (data contoh)</p></div>' +
+      '<div class="chips"><b style="margin-right:6px">Ukuran:</b>' + chips + '</div>' +
+      '<div class="callout"><div><b>' + r.matched.length + ' pelanggan</b> cocok, <b>' + r.ok.length + '</b> siap dikirimi, ' + r.skipped + ' dilewati oleh Safe-Send Guard</div><button class="btn" type="button" data-act="newseg">Buat promo untuk segmen ini</button></div>' +
+      '<div class="tablewrap"><div class="table"><div class="tr th c-cust"><span>Nama</span><span>WhatsApp</span><span>Ukuran</span><span>Gaya</span><span>Budget</span><span>Status kirim</span></div>' + rows + '</div></div>';
+  }
+  function promoView() {
+    var rows = promoStats().map(function (x) {
+      return '<div class="tr c-promo"><b>' + esc(x.p.title) + '</b><span>' + valueText(x.p.kind, x.p.value) + '</span><span>' + (x.p.segment === 'Semua' ? 'Semua' : 'Uk. ' + x.p.segment) + '</span><span>' + (x.p.schedule === 'Terkirim' ? 'Terkirim' : 'Terjadwal: ' + esc(x.p.schedule)) + '</span><span>' + x.sent + '</span><span>' + x.red + '</span></div>';
+    }).join('');
+    return '<div class="head"><div><h1>Promo &amp; Voucher</h1><p class="sub">Setiap penerima mendapat kode voucher unik</p></div><button class="btn" type="button" data-act="nav" data-v="new">Buat promo baru</button></div>' +
+      '<div class="tablewrap"><div class="table"><div class="tr th c-promo"><span>Promo</span><span>Nilai</span><span>Segmen</span><span>Status</span><span>Terkirim</span><span>Ditebus</span></div>' + rows + '</div></div>';
+  }
+  function opt(v, label, cur) { return '<option value="' + v + '"' + (cur === v ? ' selected' : '') + '>' + label + '</option>'; }
+  function newView() {
+    var f = S.form, r = recipients(f.segment, S.freqCap), first = r.ok[0] || CUSTOMERS[0], nextId = S.promos.length + 1;
+    return '<div style="display:flex;align-items:center;gap:12px"><button type="button" class="back" data-act="nav" data-v="promo" aria-label="Kembali ke daftar promo">' + ico('M19 12H5 M12 19l-7-7 7-7', 20, '#3B2A9E') + '</button><h1>Buat promo baru</h1></div>' +
+      '<div class="split"><form class="card" data-form="promo">' +
+      '<label class="f">Judul promo<input id="f-title" type="text" data-field="title" value="' + esc(f.title) + '"></label>' +
+      '<label class="f">Deskripsi<textarea id="f-desc" rows="3" data-field="desc">' + esc(f.desc) + '</textarea></label>' +
+      '<div class="pair"><label class="f">Jenis promo<select id="f-kind" data-field="kind">' + opt('pct', 'Diskon persentase (%)', f.kind) + opt('rp', 'Potongan harga (Rp ribu)', f.kind) + '</select></label>' +
+      '<label class="f">Nilai<input id="f-value" type="number" min="1" data-field="value" value="' + esc(f.value) + '"></label></div>' +
+      '<div class="pair"><label class="f">Sasaran ukuran<select id="f-seg" data-field="segment">' + opt('Semua', 'Semua ukuran', f.segment) + opt('S', 'Ukuran S', f.segment) + opt('M', 'Ukuran M', f.segment) + opt('L', 'Ukuran L', f.segment) + opt('XL', 'Ukuran XL', f.segment) + '</select></label>' +
+      '<label class="f">Jadwal kirim<select id="f-when" data-field="schedule">' + opt('Sekarang', 'Sekarang', f.schedule) + opt('Jumat 19.00', 'Jumat 19.00 (disarankan)', f.schedule) + opt('Sabtu 10.00', 'Sabtu 10.00', f.schedule) + '</select></label></div>' +
+      '<div class="guard"><div class="t">Safe-Send Guard</div><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span>Maksimal promo per pelanggan (7 hari)</span>' +
+      '<span class="stepper"><button type="button" data-act="capdown" aria-label="Kurangi batas">-</button><b>' + S.freqCap + '</b><button type="button" data-act="capup" aria-label="Tambah batas">+</button></span></div>' +
+      '<div><b>' + r.ok.length + '</b> pelanggan akan dikirimi. <b>' + r.skipped + '</b> dilewati (opt-out atau melewati batas frekuensi).</div></div>' +
+      '<div class="actions"><button class="btn ghost" type="button" data-act="nav" data-v="promo">Batal</button><button class="btn" type="submit">Simpan &amp; jadwalkan</button></div></form>' +
+      '<section class="wa-prev" aria-label="Pratinjau pesan WhatsApp"><b>Pratinjau pesan WhatsApp</b><div class="bubble"><div>Halo, ' + esc(first.name.split(' ')[0]) + '!</div><div>Kami punya promo spesial untuk Anda:</div>' +
+      '<div style="font-weight:700" id="pv-title">' + esc(f.title || 'Judul promo') + '</div><div><span id="pv-value">' + valueText(f.kind, f.value) + '</span>. Gunakan kode <b>' + code(nextId, first) + '</b> sebelum 31 Desember 2026.</div>' +
+      '<div style="color:#4A4770;font-size:13px" id="pv-desc">' + esc(f.desc) + '</div><div class="time">' + (f.schedule === 'Sekarang' ? 'dikirim sekarang' : 'dijadwalkan ' + esc(f.schedule)) + '</div></div>' +
+      '<div style="color:#4A4770;font-size:13px">Kode di atas contoh. Setiap penerima mendapat kode unik sendiri yang terlacak saat ditebus.</div></section></div>';
+  }
+  function kasirView() {
+    var m = S.kasirMsg;
+    var rows = S.vouchers.slice().reverse().map(function (v) {
+      var done = v.status === 'ditebus';
+      return '<div class="tr c-vou" style="padding-top:8px;padding-bottom:8px"><span class="mono">' + v.code + '</span><span>' + esc(v.customer) + '</span><span>' + esc(v.promo) + '</span><span class="pill ' + (done ? 'done' : 'ok') + '">' + (done ? 'Ditebus' : 'Aktif') + '</span>' +
+        (done ? '<span></span>' : '<button type="button" class="btn small" data-act="redeem" data-v="' + v.code + '">Tebus</button>') + '</div>';
+    }).join('');
+    return '<div><h1>Kasir: tebus voucher</h1><p class="sub">Ketik kode dari pelanggan, atau tekan Tebus pada daftar</p></div>' +
+      '<form class="card kasir" data-form="kasir"><label class="f">Kode voucher<input id="k-code" type="text" data-field="kasir" value="' + esc(S.kasirCode) + '" placeholder="contoh: PR1-BP2" autocomplete="off"></label><button class="btn" type="submit">Tebus voucher</button></form>' +
+      (m ? '<div class="msg ' + (m.ok ? 'ok' : 'bad') + '" role="' + (m.ok ? 'status' : 'alert') + '">' + esc(m.text) + '</div>' : '') +
+      '<div class="tablewrap"><div class="table" style="min-width:640px"><div class="tr th c-vou"><span>Kode</span><span>Pelanggan</span><span>Promo</span><span>Status</span><span></span></div>' + rows + '</div></div>';
+  }
+  function reportView() {
+    var st = stats(), ps = promoStats();
+    var big = Math.max.apply(null, ['S', 'M', 'L', 'XL'].map(function (s) { return CUSTOMERS.filter(function (c) { return c.size === s; }).length; }));
+    return '<div><h1>Laporan &amp; Analitik</h1><p class="sub">Hasil promo dihitung dari voucher yang ditebus di kasir</p></div>' +
+      '<div class="row2"><section class="card" style="align-items:center;flex-basis:280px"><h2 style="align-self:flex-start">Tingkat penebusan</h2><div class="donutbox"><svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Tingkat penebusan ' + st.rate + ' persen"><circle cx="80" cy="80" r="52" fill="none" stroke="#E4E0FA" stroke-width="18"/><circle cx="80" cy="80" r="52" fill="none" stroke="#5842C9" stroke-width="18" stroke-dasharray="' + (st.rate * 3.267) + ' 326.7" transform="rotate(-90 80 80)"/></svg><div><b style="font-size:28px">' + st.rate + '%</b><span style="color:#4A4770;font-size:12px">ditebus</span></div></div><div style="color:#4A4770">' + st.red + ' dari ' + st.sent + ' voucher</div></section>' +
+      '<section class="card" style="flex:2 1 380px"><h2>Performa per promo</h2>' + ps.map(function (x) { return barRow(x.p.title, x.pct + '% (' + x.red + '/' + x.sent + ')', x.pct); }).join('') + '</section></div>' +
+      '<section class="card" style="display:flex;flex-direction:column;gap:14px"><h2>Pelanggan per ukuran</h2>' +
+      ['S', 'M', 'L', 'XL'].map(function (s) { var n = CUSTOMERS.filter(function (c) { return c.size === s; }).length; return '<div class="srow"><b>' + s + '</b><div class="bar alt"><i style="width:' + Math.round(100 * n / big) + '%"></i></div><span>' + n + ' pelanggan</span></div>'; }).join('') + '</section>';
+  }
+  function chatView() {
+    var chips = S.draft ? ['YA', 'promo diskon 15% hoodie, kirim ke ukuran L, Sabtu 10.00'] : ['promo diskon 20% kaos, kirim ke ukuran M, Jumat 19.00', 'laporan'];
+    var msgs = S.chat.slice().reverse().map(function (m) { return '<div class="m' + (m.me ? ' me' : '') + '"><div>' + esc(m.text) + '</div></div>'; }).join('');
+    return '<div><h1>Kendalikan lewat chat</h1><p class="sub">Pemilik toko tidak perlu membuka dashboard. Ketik perintah ke bot Promoto.</p></div>' +
+      '<div class="split" style="gap:24px"><section class="phone" aria-label="Percakapan WhatsApp dengan bot Promoto"><div class="top"><div class="av">' + ico(BAG, 20, '#5842C9') + '</div><div><b>Promoto Bot</b><div style="font-size:12px;opacity:.9">online</div></div></div>' +
+      '<div class="msgs">' + msgs + '</div><div class="quick">' + chips.map(function (c) { return '<button type="button" data-act="chip" data-text="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
+      '<form class="send" data-form="chat"><input id="c-input" type="text" aria-label="Ketik pesan" data-field="chat" value="' + esc(S.chatInput) + '" placeholder="Ketik pesan..." autocomplete="off"><button type="submit" aria-label="Kirim">' + ico('M22 2L11 13 M22 2l-7 20-4-9-9-4z', 20, '#fff') + '</button></form></section>' +
+      '<section class="card howto"><h2>Coba perintah ini</h2><div>1. Tekan contoh perintah promo, bot menyiapkan draf dan menghitung penerima.</div><div>2. Balas <b>YA</b> untuk menjadwalkan. Promo dan voucher unik langsung muncul di menu Promo &amp; Voucher.</div><div>3. Ketik <b>laporan</b> untuk ringkasan penebusan.</div><div class="tip">Anda juga bisa mengetik bebas, misalnya: promo diskon 15% hoodie, kirim ke ukuran L, Sabtu 10.00</div></section></div>';
+  }
+  var VIEWS = { dash: dash, cust: custView, promo: promoView, new: newView, kasir: kasirView, report: reportView, chat: chatView };
+
+  function render(focusId) {
+    var y = window.scrollY;
+    $('#app').innerHTML = '<div class="shell">' + sidebar() + '<main class="main">' + VIEWS[S.screen]() + '</main></div>';
+    window.scrollTo(0, y);
+    if (focusId) { var el = document.getElementById(focusId); if (el) { el.focus(); if (el.setSelectionRange && el.type === 'text') { var l = el.value.length; el.setSelectionRange(l, l); } } }
+  }
+  function go(s) { S.screen = s; S.kasirMsg = null; window.scrollTo(0, 0); render(); }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var a = b.getAttribute('data-act'), v = b.getAttribute('data-v');
+    if (a === 'nav') go(v);
+    else if (a === 'filter') { S.filter = v; render(); }
+    else if (a === 'newseg') { S.form.segment = S.filter; go('new'); }
+    else if (a === 'capup') { S.freqCap = Math.min(5, S.freqCap + 1); render(); }
+    else if (a === 'capdown') { S.freqCap = Math.max(1, S.freqCap - 1); render(); }
+    else if (a === 'redeem') { redeem(v); render(); }
+    else if (a === 'chip') { chatReply(b.getAttribute('data-text')); render(); }
+  });
+  document.addEventListener('input', function (e) {
+    var f = e.target.getAttribute && e.target.getAttribute('data-field'); if (!f) return;
+    var val = e.target.value;
+    if (f === 'title' || f === 'desc' || f === 'value') {
+      S.form[f] = val;
+      var t = $('#pv-title'), d = $('#pv-desc'), p = $('#pv-value');
+      if (t) t.textContent = S.form.title || 'Judul promo';
+      if (d) d.textContent = S.form.desc;
+      if (p) p.textContent = valueText(S.form.kind, S.form.value);
+    } else if (f === 'kasir') S.kasirCode = val;
+    else if (f === 'chat') S.chatInput = val;
+  });
+  document.addEventListener('change', function (e) {
+    var f = e.target.getAttribute && e.target.getAttribute('data-field'); if (!f) return;
+    if (f === 'kind' || f === 'segment' || f === 'schedule') { S.form[f] = e.target.value; render(e.target.id); }
+  });
+  document.addEventListener('submit', function (e) {
+    var kind = e.target.getAttribute && e.target.getAttribute('data-form'); if (!kind) return;
+    e.preventDefault();
+    if (kind === 'promo') {
+      var f = S.form, n = addPromo({ title: f.title || 'Promo tanpa judul', kind: f.kind, value: f.value, segment: f.segment, schedule: f.schedule });
+      S.screen = 'promo'; render(); toast('Promo disimpan. ' + n + ' voucher unik dibuat.');
+    } else if (kind === 'kasir') { redeem(S.kasirCode); render('k-code'); }
+    else if (kind === 'chat') { var t = (S.chatInput || '').trim(); if (t) { chatReply(t); render('c-input'); } }
+  });
+
+  render();
+})();
+</script>
+
+</body></html>
